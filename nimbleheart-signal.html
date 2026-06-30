@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NimbleHeart — Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --panel:#FFFFFF; --panel-2:#F6F8F7; --line:#E4E9E6;
+    --fg:#10211B; --mut:#5E6E68;
+    /* accent vars driven by theme switcher */
+    --accent:#16A86B; --accent-d:#0F8A57; --accent-soft:rgba(22,168,107,.08); --accent-tint:rgba(22,168,107,.04);
+    --on-accent:#FFFFFF; --warn:#E11B22;
+  }
+  /* THEME: GREEN */
+  body[data-theme="green"]{--accent:#16A86B;--accent-d:#0F8A57;--accent-soft:rgba(22,168,107,.09);--accent-tint:rgba(22,168,107,.045);--warn:#E11B22}
+  /* THEME: RED */
+  body[data-theme="red"]{--accent:#E11B22;--accent-d:#B5151B;--accent-soft:rgba(225,27,34,.08);--accent-tint:rgba(225,27,34,.04);--warn:#16A86B}
+  /* THEME: GRAY */
+  body[data-theme="gray"]{--accent:#5A6B64;--accent-d:#3F4D47;--accent-soft:rgba(90,107,100,.1);--accent-tint:rgba(90,107,100,.05);--warn:#E11B22}
+  /* THEME: MIXED (red primary + green signal) */
+  body[data-theme="mixed"]{--accent:#E11B22;--accent-d:#B5151B;--accent-soft:rgba(22,168,107,.1);--accent-tint:rgba(22,168,107,.05);--warn:#16A86B}
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--fg);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;color:var(--fg)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--fg)}
+  .btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:11px 22px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:600;transition:.2s;border:none;cursor:pointer}
+  .btn:hover{background:var(--accent-d)}
+  .btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* THEME SWITCHER */
+  .themer{display:flex;align-items:center;gap:9px}
+  .themer .lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;transition:.18s;position:relative}
+  .sw:hover{transform:scale(1.12)}
+  .sw[aria-pressed="true"]{border-color:var(--fg)}
+  .sw[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border:1px solid var(--fg);border-radius:50%}
+  .sw.green{background:#16A86B}
+  .sw.red{background:#E11B22}
+  .sw.gray{background:#5A6B64}
+  .sw.mixed{background:linear-gradient(135deg,#E11B22 50%,#16A86B 50%)}
+
+  /* HERO */
+  .hero{position:relative;padding:90px 0 0;overflow:hidden}
+  .hero .eyebrow{margin-bottom:20px;display:inline-block}
+  .hero h1{font-size:clamp(44px,6.6vw,86px);max-width:900px;margin-bottom:24px}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lede{font-size:19px;color:var(--mut);max-width:560px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+  .hero-ecg{margin-top:64px;height:220px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--accent-tint),transparent)}
+  .hero-ecg svg{position:absolute;inset:0;width:200%;height:100%;animation:scroll 7s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .hero-ecg .readout{position:absolute;top:18px;left:32px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);letter-spacing:.05em;z-index:2}
+  .hero-ecg .readout b{color:var(--accent)}
+  .hero-ecg .bpm{position:absolute;top:18px;right:32px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut);z-index:2;display:flex;align-items:center;gap:8px}
+  .hero-ecg .bpm .d{width:7px;height:7px;border-radius:50%;background:var(--warn);animation:beat 1.2s infinite}
+  @keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .spec{padding:30px 32px;border-right:1px solid var(--line)}
+  .spec:last-child{border-right:none}
+  .spec .v{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;color:var(--fg)}
+  .spec .v .u{color:var(--accent);font-size:18px}
+  .spec .k{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+
+  section{padding:96px 0}
+  .sec-head{max-width:680px;margin-bottom:56px}
+  .sec-head h2{font-size:clamp(32px,4.2vw,50px);margin-top:14px}
+  .sec-head p{color:var(--mut);font-size:17px;margin-top:16px}
+
+  .arch{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .node{background:var(--panel);padding:38px 32px;transition:.25s}
+  .node:hover{background:var(--panel-2)}
+  .node .idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-bottom:20px}
+  .node h3{font-size:22px;margin-bottom:10px}
+  .node p{color:var(--mut);font-size:14.5px}
+  .node .flow{margin-top:20px;height:2px;background:linear-gradient(90deg,var(--accent),transparent);position:relative}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .vs .vh{padding:24px 26px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+  .vs .vh.us{background:var(--accent-soft);color:var(--accent)}
+  .vs .r{padding:18px 26px;border-bottom:1px solid var(--line);font-size:14.5px;display:flex;align-items:center;gap:10px;color:var(--fg)}
+  .vs .r:last-child{border-bottom:none}
+  .vs .col.us .r{background:var(--accent-tint)}
+  .vs .r.lbl{color:var(--mut)}
+  .yes{color:var(--accent)}.no{color:#B7C0BB}
+
+  .uses{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .use{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:34px 32px;position:relative;overflow:hidden;transition:.2s}
+  .use:hover{border-color:var(--accent)}
+  .use .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+  .use h3{font-size:24px;margin:12px 0 10px}
+  .use p{color:var(--mut);font-size:15px}
+
+  .qfeat{border:1px solid var(--line);border-radius:18px;padding:64px 56px;background:linear-gradient(135deg,var(--panel-2),var(--bg));text-align:center}
+  .qfeat p{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.6vw,40px);font-weight:500;line-height:1.18;max-width:860px;margin:0 auto 24px;letter-spacing:-.01em}
+  .qfeat p .hl{color:var(--accent)}
+  .qfeat .src{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mut);letter-spacing:.05em}
+
+  .cta{border:1px solid var(--accent);border-radius:18px;padding:60px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,var(--accent-soft),transparent)}
+  .cta h2{font-size:clamp(30px,4vw,46px)}
+  .cta p{color:var(--mut);font-size:16px;margin-top:14px;max-width:420px}
+  .cta-card{text-align:center}
+  .cta-card .amt{font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:600}
+  .cta-card .amt .u{color:var(--accent);font-size:26px}
+  .cta-card .fsa{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 20px}
+  .cta-card .btn{width:100%}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 30px;margin-top:30px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+  .foot-grid p{font-size:14px;color:var(--mut);max-width:300px;margin-top:12px}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--mut);text-decoration:none;font-size:14px;margin-bottom:9px}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bot{padding-top:22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9AA6A1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media(max-width:900px){
+    .specs{grid-template-columns:1fr 1fr}.spec:nth-child(2){border-right:none}
+    .arch,.uses,.vs,.cta,.foot-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .spec{border-bottom:1px solid var(--line)}
+    .themer{display:none}
+  }
+</style>
+</head>
+<body data-theme="green">
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 12h3.5l1.5-5 3 11 2.5-7 1.5 2H22" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NimbleHeart
+    </div>
+    <div class="nav-links">
+      <a href="#platform">Platform</a>
+      <a href="#why">Why exercise ECG</a>
+      <a href="#uses">Use cases</a>
+      <div class="themer">
+        <span class="lbl">Theme</span>
+        <button class="sw green" data-set="green" aria-pressed="true" title="Green" aria-label="Green theme"></button>
+        <button class="sw red" data-set="red" aria-pressed="false" title="Red" aria-label="Red theme"></button>
+        <button class="sw gray" data-set="gray" aria-pressed="false" title="Gray" aria-label="Gray theme"></button>
+        <button class="sw mixed" data-set="mixed" aria-pressed="false" title="Red + Green" aria-label="Mixed theme"></button>
+      </div>
+      <a href="#start" class="btn">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">FDA 510(k) cleared · dry electrode · patented</span>
+    <h1>The exercise ECG, <span class="hl">unplugged</span> from the hospital.</h1>
+    <p class="lede">Physiotrace Smart streams clinical-grade cardiac signal during real exertion — the moment ischemia actually shows itself. No gel. No lab. No compromise on the data.</p>
+    <div class="hero-cta">
+      <a href="#start" class="btn">Get started</a>
+      <a href="#platform" class="btn btn-ghost">Explore the platform</a>
+    </div>
+  </div>
+  <div class="hero-ecg">
+    <div class="readout">CH: <b>Lead II</b> · 250 Hz · ST <b>+0.4mm</b></div>
+    <div class="bpm"><span class="d"></span>72 BPM · RECORDING</div>
+    <svg viewBox="0 0 1400 220" preserveAspectRatio="none">
+      <path d="M0 130 H180 l16 0 10 -6 12 14 16 -78 22 130 14 -62 12 8 18 0 H460 l16 0 10 -6 12 14 16 -78 22 130 14 -62 12 8 18 0 H760 l16 0 10 -6 12 14 16 -78 22 130 14 -62 12 8 18 0 H1060 l16 0 10 -6 12 14 16 -78 22 130 14 -62 12 8 18 0 H1400" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<div class="specs wrap" style="padding:0">
+  <div class="spec"><div class="v">510<span class="u">(k)</span></div><div class="k">FDA cleared</div></div>
+  <div class="spec"><div class="v">0<span class="u"> gel</span></div><div class="k">Dry electrode</div></div>
+  <div class="spec"><div class="v">Live<span class="u"> ·</span></div><div class="k">Real-time stream</div></div>
+  <div class="spec"><div class="v">$150</div><div class="k">FSA / HSA screening</div></div>
+</div>
+
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The platform</span>
+      <h2>From the patient's chest to the clinician's screen.</h2>
+      <p>One continuous signal path. No transcription, no delay, no lost fidelity between capture and review.</p>
+    </div>
+    <div class="arch">
+      <div class="node">
+        <div class="idx">01 / CAPTURE</div>
+        <h3>Dry harness</h3>
+        <p>Reusable, gel-free electrodes fit in minutes and stay comfortable through motion — even on patients other systems can't read cleanly.</p>
+        <div class="flow"></div>
+      </div>
+      <div class="node">
+        <div class="idx">02 / STREAM</div>
+        <h3>Live to cloud</h3>
+        <p>The companion app pushes clinical-grade ECG to a secure cloud in real time, capturing exertion data the instant it happens.</p>
+        <div class="flow"></div>
+      </div>
+      <div class="node">
+        <div class="idx">03 / REVIEW</div>
+        <h3>Physician portal</h3>
+        <p>Clinicians read exercise ECG remotely on a secure dashboard — preventive screening and rehab without a treadmill lab.</p>
+        <div class="flow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why exercise ECG</span>
+      <h2>Rest tells half the story. Exertion tells the rest.</h2>
+      <p>Consumer wearables read rhythm while you sit still. The signals that predict cardiac events often only appear under load.</p>
+    </div>
+    <div class="vs">
+      <div class="col lbl">
+        <div class="vh">Capability</div>
+        <div class="r lbl">Exercise / exertion ECG</div>
+        <div class="r lbl">Clinical-grade signal</div>
+        <div class="r lbl">No gel · no skin prep</div>
+        <div class="r lbl">Live clinician review</div>
+        <div class="r lbl">Works outside hospital</div>
+      </div>
+      <div class="col">
+        <div class="vh">Smartwatch</div>
+        <div class="r"><span class="no">—</span></div>
+        <div class="r"><span class="no">limited</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+        <div class="r"><span class="no">—</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+      </div>
+      <div class="col us">
+        <div class="vh us">NimbleHeart</div>
+        <div class="r"><span class="yes">✓</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+        <div class="r"><span class="yes">✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="qfeat">
+      <p>"I almost forgot I had a monitor on me <span class="hl">during exercise.</span>"</p>
+      <div class="src">— PHYSIOTRACE SMART USER</div>
+    </div>
+  </div>
+</section>
+
+<section id="uses" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Where it works</span>
+      <h2>One signal. Many frontlines.</h2>
+    </div>
+    <div class="uses">
+      <div class="use">
+        <div class="tag">Preventive care</div>
+        <h3>Early risk detection</h3>
+        <p>Surface warning signs during exertion for at-risk adults before a cardiac event — primary and secondary prevention outside the clinic.</p>
+      </div>
+      <div class="use">
+        <div class="tag">First responders</div>
+        <h3>Occupational screening</h3>
+        <p>Selected for preventive screening of first responders, who face elevated on-the-job cardiac risk. Portable, reusable, no lab required.</p>
+      </div>
+      <div class="use">
+        <div class="tag">Cardiac rehab</div>
+        <h3>Home-based monitoring</h3>
+        <p>Extend rehab beyond the facility. Patients complete supervised exercise programs at home while clinicians monitor remotely.</p>
+      </div>
+      <div class="use">
+        <div class="tag">Research · aerospace</div>
+        <h3>Extreme environments</h3>
+        <p>Harnesses delivered to NASA Ames Research Center — built to capture clean cardiac signal where conventional setups can't go.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <span class="eyebrow">Start here</span>
+        <h2 style="margin-top:14px">Put the signal to work.</h2>
+        <p>Book a screening, or talk to us about deploying Physiotrace Smart across your program or organization.</p>
+      </div>
+      <div class="cta-card">
+        <div class="amt"><span class="u">$</span>150</div>
+        <div class="fsa">FSA / HSA eligible screening</div>
+        <a href="#" class="btn">Book a screening</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 12h3.5l1.5-5 3 11 2.5-7 1.5 2H22" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          NimbleHeart
+        </div>
+        <p>Preventive cardiac monitoring through FDA-cleared, patented dry electrode technology.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="#platform">Technology</a>
+        <a href="#why">Why exercise ECG</a>
+        <a href="#uses">Use cases</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#start">Contact</a>
+        <a href="#">News</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 NIMBLEHEART, INC.</span>
+      <span>FDA 510(K) CLEARED · PATENT 2021</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var body = document.body;
+    var swatches = document.querySelectorAll('.sw');
+    swatches.forEach(function(sw){
+      sw.addEventListener('click', function(){
+        var theme = sw.getAttribute('data-set');
+        body.setAttribute('data-theme', theme);
+        swatches.forEach(function(s){ s.setAttribute('aria-pressed', s === sw ? 'true' : 'false'); });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

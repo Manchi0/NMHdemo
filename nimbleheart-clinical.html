@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NimbleHeart — Clinical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1E3C; --navy-2:#12305C; --ink:#0A1E3C;
+    --paper:#FFFFFF; --mist:#EEF3F8; --line:#D6E0EC;
+    --pulse:#E0314B; --slate:#5A6B82;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:'Newsreader',serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--pulse);font-weight:500}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Newsreader',serif;font-size:22px;font-weight:600;color:var(--navy)}
+  .logo svg{display:block}
+  .nav-links{display:flex;gap:34px;align-items:center}
+  .nav-links a{color:var(--slate);text-decoration:none;font-size:14.5px;font-weight:500}
+  .nav-links a:hover{color:var(--navy)}
+  .btn{display:inline-block;background:var(--navy);color:#fff;padding:11px 22px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--navy);transition:.2s}
+  .btn:hover{background:var(--navy-2)}
+  .btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--navy);background:transparent}
+
+  /* HERO */
+  .hero{padding:88px 0 72px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(40px,5.4vw,68px);color:var(--navy);margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--pulse)}
+  .hero p.lede{font-size:19px;color:var(--slate);max-width:520px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .trust-row{display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line)}
+  .trust-row .item{display:flex;flex-direction:column;gap:2px}
+  .trust-row .num{font-family:'Newsreader',serif;font-size:26px;font-weight:600;color:var(--navy)}
+  .trust-row .lbl{font-size:12.5px;color:var(--slate);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+
+  /* HERO VISUAL — monitor card with ECG */
+  .monitor{background:var(--navy);border-radius:16px;padding:28px;box-shadow:0 30px 60px -28px rgba(10,30,60,.55);position:relative}
+  .monitor-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .monitor-top .who{color:#fff;font-size:14px;font-weight:600}
+  .monitor-top .sub{color:#8FA6C4;font-size:12px;font-family:'IBM Plex Mono',monospace}
+  .live{display:flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--pulse);animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .ecg-box{background:#071735;border-radius:10px;height:150px;overflow:hidden;position:relative;margin-bottom:16px}
+  .ecg-box svg{position:absolute;inset:0;width:200%;height:100%;animation:slide 6s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .vital{background:#0E2750;border-radius:8px;padding:12px 14px}
+  .vital .v{font-family:'IBM Plex Mono',monospace;color:#fff;font-size:22px;font-weight:500}
+  .vital .v span{font-size:12px;color:#8FA6C4}
+  .vital .k{font-size:11px;color:#8FA6C4;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+  /* LOGO STRIP */
+  .strip{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+  .strip-in{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .strip span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;color:var(--slate)}
+  .strip strong{color:var(--navy);font-weight:600}
+
+  /* SECTION */
+  section{padding:84px 0}
+  .sec-head{max-width:680px;margin-bottom:54px}
+  .sec-head h2{font-size:clamp(30px,3.6vw,44px);color:var(--navy);margin:14px 0 0}
+
+  /* CAPABILITIES */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .cap{border:1px solid var(--line);border-radius:12px;padding:30px 28px;transition:.25s;background:#fff}
+  .cap:hover{border-color:var(--navy);box-shadow:0 18px 40px -28px rgba(10,30,60,.4);transform:translateY(-3px)}
+  .cap .ic{width:46px;height:46px;border-radius:10px;background:var(--mist);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--pulse)}
+  .cap h3{font-size:21px;color:var(--navy);margin-bottom:10px}
+  .cap p{font-size:15px;color:var(--slate)}
+
+  /* DIFFERENTIATOR split */
+  .diff{background:var(--navy);color:#fff;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .diff-l{padding:58px 50px}
+  .diff-l .eyebrow{color:#FF93A4}
+  .diff-l h2{color:#fff;font-size:38px;margin:14px 0 20px}
+  .diff-l p{color:#B9C8DC;font-size:16px;margin-bottom:28px}
+  .compare{display:flex;flex-direction:column;gap:1px;background:#1B3B68;border-radius:10px;overflow:hidden}
+  .compare .row{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--navy)}
+  .compare .row.head{background:#0E2750}
+  .compare .cell{padding:13px 16px;font-size:13.5px;color:#C9D6E8}
+  .compare .cell.h{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8FA6C4}
+  .compare .cell.us{color:#fff;font-weight:600}
+  .compare .yes{color:#5CE0A8}.compare .no{color:#FF7C92}
+  .diff-r{background:#071735;position:relative;display:flex;align-items:center;justify-content:center;padding:40px}
+  .harness{text-align:center}
+  .harness .big{font-family:'Newsreader',serif;font-size:80px;font-weight:600;color:#fff;line-height:1}
+  .harness .big em{color:var(--pulse);font-style:italic}
+  .harness .cap2{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8FA6C4;letter-spacing:.1em;text-transform:uppercase;margin-top:14px}
+
+  /* TESTIMONIAL */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .quote{border-left:3px solid var(--pulse);padding:6px 0 6px 26px}
+  .quote p{font-family:'Newsreader',serif;font-size:22px;color:var(--navy);font-style:italic;line-height:1.35;margin-bottom:12px}
+  .quote .src{font-size:13px;color:var(--slate);font-family:'IBM Plex Mono',monospace}
+
+  /* SCREENING CTA */
+  .screen{background:var(--mist);border:1px solid var(--line);border-radius:18px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .screen h2{font-size:36px;color:var(--navy);margin-bottom:14px}
+  .screen p{color:var(--slate);font-size:16px;max-width:440px}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;text-align:center;box-shadow:0 20px 44px -30px rgba(10,30,60,.4)}
+  .price-card .amt{font-family:'Newsreader',serif;font-size:58px;font-weight:600;color:var(--navy);line-height:1}
+  .price-card .amt span{font-size:22px;color:var(--slate)}
+  .price-card .tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;color:var(--pulse);text-transform:uppercase;margin:10px 0 18px}
+  .price-card .btn{width:100%}
+  .price-card .fine{font-size:12px;color:var(--slate);margin-top:12px}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#B9C8DC;padding:60px 0 34px;margin-top:10px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid #1B3B68}
+  .foot-grid .logo{color:#fff;margin-bottom:14px}
+  .foot-grid p{font-size:14px;max-width:300px}
+  .foot-col h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8FA6C4;margin-bottom:16px;font-weight:500}
+  .foot-col a{display:block;color:#B9C8DC;text-decoration:none;font-size:14px;margin-bottom:10px}
+  .foot-col a:hover{color:#fff}
+  .foot-bot{padding-top:24px;display:flex;justify-content:space-between;font-size:12.5px;font-family:'IBM Plex Mono',monospace;color:#5A6B82;flex-wrap:wrap;gap:10px}
+
+  @media(max-width:900px){
+    .hero-grid,.diff,.screen,.foot-grid{grid-template-columns:1fr}
+    .caps,.quotes{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .diff-r{min-height:240px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 13h4l2-6 4 12 3-9 2 3h7" fill="none" stroke="#E0314B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      NimbleHeart
+    </div>
+    <div class="nav-links">
+      <a href="#tech">Technology</a>
+      <a href="#why">Why it's different</a>
+      <a href="#screening">Screening</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn">Request a demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">FDA 510(k) cleared · Patented dry electrode</span>
+      <h1>Cardiac insight that moves <em>with</em> the patient.</h1>
+      <p class="lede">Physiotrace Smart is the only FDA-cleared wearable exercise ECG built for preventive care outside the hospital. Clinical-grade signal. No gel, no skin prep, no treadmill lab required.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Request a clinical demo</a>
+        <a href="#tech" class="btn btn-ghost">See the technology</a>
+      </div>
+      <div class="trust-row">
+        <div class="item"><span class="num">510(k)</span><span class="lbl">FDA cleared</span></div>
+        <div class="item"><span class="num">0</span><span class="lbl">Electrodes to glue</span></div>
+        <div class="item"><span class="num">NASA</span><span class="lbl">Research partner</span></div>
+      </div>
+    </div>
+    <div class="monitor">
+      <div class="monitor-top">
+        <div>
+          <div class="who">Live exercise ECG</div>
+          <div class="sub">Lead II · 250 Hz</div>
+        </div>
+        <div class="live"><span class="dot"></span>RECORDING</div>
+      </div>
+      <div class="ecg-box">
+        <svg viewBox="0 0 1200 150" preserveAspectRatio="none">
+          <path d="M0 75 H120 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H300 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H480 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H660 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H840 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H1020 l12 -4 8 8 10 -55 14 95 10 -44 8 4 H1200" fill="none" stroke="#E0314B" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="vitals">
+        <div class="vital"><div class="v">72<span> bpm</span></div><div class="k">Heart rate</div></div>
+        <div class="vital"><div class="v">0.4<span> mm</span></div><div class="k">ST level</div></div>
+        <div class="vital"><div class="v">98<span> %</span></div><div class="k">Signal</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><strong>Recognized by</strong> Cardiology 2.0 — leaders changing cardiac monitoring</span>
+    <span><strong>Delivered to</strong> NASA Ames Research Center</span>
+    <span><strong>Selected for</strong> First Responder preventive screening</span>
+  </div>
+</div>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The platform</span>
+      <h2>A complete monitoring loop, from harness to physician dashboard.</h2>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2-7 4 14 3-9 2 2h3"/></svg></div>
+        <h3>Dry electrode harness</h3>
+        <p>Reusable, gel-free, and fast to fit — even on patients other systems struggle with. Comfortable enough to forget you're wearing it during exercise.</p>
+      </div>
+      <div class="cap">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 18h4"/></svg></div>
+        <h3>Live clinical streaming</h3>
+        <p>The companion app streams clinical-grade ECG to a secure cloud in real time, so exertion data is captured the moment it matters — not after the fact.</p>
+      </div>
+      <div class="cap">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-7"/></svg></div>
+        <h3>Physician portal</h3>
+        <p>Clinicians review exercise ECG remotely on a secure dashboard — enabling preventive screening and rehab monitoring without a hospital treadmill lab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="diff">
+      <div class="diff-l">
+        <span class="eyebrow">Why it's different</span>
+        <h2>Not a smartwatch. Not a Holter. An exercise ECG.</h2>
+        <p>Consumer wearables catch rhythm at rest. Holter monitors mean gel, wires, and a lab. Physiotrace Smart captures clinical-grade ECG during exertion — where ischemia actually reveals itself.</p>
+        <div class="compare">
+          <div class="row head">
+            <div class="cell h">Capability</div>
+            <div class="cell h">Smartwatch</div>
+            <div class="cell h us" style="color:#fff">NimbleHeart</div>
+          </div>
+          <div class="row">
+            <div class="cell">Exercise / exertion ECG</div>
+            <div class="cell no">—</div>
+            <div class="cell us yes">✓</div>
+          </div>
+          <div class="row">
+            <div class="cell">Clinical-grade signal</div>
+            <div class="cell no">Limited</div>
+            <div class="cell us yes">✓</div>
+          </div>
+          <div class="row">
+            <div class="cell">No gel / no skin prep</div>
+            <div class="cell yes">✓</div>
+            <div class="cell us yes">✓</div>
+          </div>
+          <div class="row">
+            <div class="cell">Physician review portal</div>
+            <div class="cell no">—</div>
+            <div class="cell us yes">✓</div>
+          </div>
+        </div>
+      </div>
+      <div class="diff-r">
+        <div class="harness">
+          <div class="big">3<em>min</em></div>
+          <div class="cap2">Typical fit time — no shaving, no glue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voices" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">In their words</span>
+      <h2>What patients say after the stickers are gone.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <p>"I almost forgot I had a monitor on me during exercise."</p>
+        <div class="src">— Physiotrace Smart user</div>
+      </div>
+      <div class="quote">
+        <p>"It treated this hairy guy with kid gloves — faster and quicker to put on and take off."</p>
+        <div class="src">— Physiotrace Smart user</div>
+      </div>
+      <div class="quote">
+        <p>"No glue from electrodes to irritate my skin. I liked it so much better."</p>
+        <div class="src">— Physiotrace Smart user</div>
+      </div>
+      <div class="quote">
+        <p>"Remote monitoring was critical after Covid-19 — I could stay safe and still be watched."</p>
+        <div class="src">— Physiotrace Smart user</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screening" style="padding-top:0">
+  <div class="wrap">
+    <div class="screen">
+      <div>
+        <span class="eyebrow">Preventive screening</span>
+        <h2>Know your cardiac risk before it announces itself.</h2>
+        <p>A cardiac event takes a life every 36 seconds in the US. An exercise ECG screening can surface warning signs early — in person or remotely, covered by FSA and HSA.</p>
+      </div>
+      <div class="price-card">
+        <div class="amt"><span>$</span>150</div>
+        <div class="tag">FSA / HSA eligible</div>
+        <a href="#contact" class="btn">Book a screening</a>
+        <div class="fine">In-person or remote · results reviewed by a clinician</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">
+          <svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 13h4l2-6 4 12 3-9 2 3h7" fill="none" stroke="#E0314B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          NimbleHeart
+        </div>
+        <p>Preventive cardiac monitoring through FDA-cleared, patented dry electrode technology. Built for life outside the hospital.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#tech">Technology</a>
+        <a href="#why">Why it's different</a>
+        <a href="#screening">Screening</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#">News &amp; events</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 NimbleHeart, Inc.</span>
+      <span>FDA 510(k) cleared · Patent granted 2021</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

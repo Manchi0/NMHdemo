@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NimbleHeart — Brand (White / Red / Black)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E11B22; --red-d:#B5151B; --ink:#16110F; --ink-2:#39322F;
+    --paper:#FFFFFF; --bone:#FAF7F5; --line:#EADfdf;
+    --grid:rgba(225,27,34,.13); --grid-bold:rgba(225,27,34,.26);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.02em}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+
+  /* ECG GRAPH PAPER */
+  .ecgpaper{
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 16px),
+      repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 16px),
+      repeating-linear-gradient(0deg,var(--grid-bold) 0 1.4px,transparent 1.4px 80px),
+      repeating-linear-gradient(90deg,var(--grid-bold) 0 1.4px,transparent 1.4px 80px);
+  }
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .logo b{color:var(--red)}
+  .nav-links{display:flex;gap:32px;align-items:center}
+  .nav-links a{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:600}
+  .nav-links a:hover{color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;padding:12px 24px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:700;transition:.18s;border:none;cursor:pointer;letter-spacing:.01em}
+  .btn:hover{background:var(--red-d)}
+  .btn-ink{background:var(--ink)}
+  .btn-ink:hover{background:#000}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 22px}
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+
+  /* HERO on ECG paper */
+  .hero{position:relative;padding:90px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+  .hero .eyebrow{margin-bottom:20px;display:inline-block}
+  .hero h1{font-size:clamp(44px,6vw,76px);font-weight:800;color:var(--ink);margin-bottom:22px;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .hero p.lede{font-size:18.5px;color:var(--ink-2);max-width:500px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+  .hero-tags{display:flex;gap:10px;flex-wrap:wrap}
+  .tag{font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid var(--ink);color:var(--ink);padding:6px 12px;border-radius:3px}
+  .tag.red{border-color:var(--red);color:var(--red)}
+
+  /* hero ink trace card */
+  .trace-card{background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 var(--red)}
+  .trace-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--ink);background:var(--bone)}
+  .trace-head .t{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ink)}
+  .trace-head .rec{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);display:flex;align-items:center;gap:7px;font-weight:700}
+  .trace-head .rec .d{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.3s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .trace-plot{position:relative;height:170px;overflow:hidden;
+    background-image:
+      repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 13px),
+      repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 13px),
+      repeating-linear-gradient(0deg,var(--grid-bold) 0 1.3px,transparent 1.3px 65px),
+      repeating-linear-gradient(90deg,var(--grid-bold) 0 1.3px,transparent 1.3px 65px);}
+  .trace-plot svg{position:absolute;inset:0;width:200%;height:100%;animation:slide 6s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .trace-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+  .trace-foot .cell{padding:14px 16px;border-right:1px solid var(--line)}
+  .trace-foot .cell:last-child{border-right:none}
+  .trace-foot .v{font-family:'Archivo',sans-serif;font-size:24px;font-weight:800;color:var(--ink)}
+  .trace-foot .v span{color:var(--red);font-size:14px}
+  .trace-foot .k{font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-top:2px}
+
+  /* MARQUEE strip */
+  .marq{background:var(--ink);color:#fff;margin-top:84px;overflow:hidden;border-top:2px solid var(--ink)}
+  .marq-track{display:flex;gap:48px;padding:16px 0;white-space:nowrap;animation:march 26s linear infinite;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .marq-track span{display:inline-flex;align-items:center;gap:48px}
+  .marq-track b{color:var(--red);font-weight:700}
+  .marq-track i{font-style:normal;color:#fff}
+  @keyframes march{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{padding:90px 0}
+  .sec-head{max-width:680px;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(32px,4.4vw,50px);text-transform:uppercase;font-weight:800;margin-top:14px}
+  .sec-head h2 em{font-style:normal;color:var(--red)}
+  .sec-head p{color:var(--ink-2);font-size:17px;margin-top:14px}
+
+  /* PILLARS */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+  .pillar{padding:38px 32px;border-right:2px solid var(--ink);transition:.2s}
+  .pillar:last-child{border-right:none}
+  .pillar:hover{background:var(--bone)}
+  .pillar .num{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--red);margin-bottom:18px}
+  .pillar h3{font-size:22px;text-transform:uppercase;margin-bottom:10px}
+  .pillar p{font-size:14.5px;color:var(--ink-2)}
+
+  /* DIFFERENTIATOR */
+  .diff{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  .diff-l{padding:54px 46px;background:var(--ink);color:#fff}
+  .diff-l .eyebrow{color:var(--red)}
+  .diff-l h2{color:#fff;font-size:38px;text-transform:uppercase;margin:14px 0 18px;font-weight:800}
+  .diff-l h2 em{font-style:normal;color:var(--red)}
+  .diff-l p{color:#C9C2BF;font-size:16px}
+  .ctable{border-collapse:collapse;width:100%}
+  .ctable td,.ctable th{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+  .ctable th{font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);font-weight:700}
+  .ctable th.us{color:var(--red)}
+  .ctable td.lbl{color:var(--ink);font-weight:500}
+  .ctable td.us{font-weight:700;color:var(--ink);background:rgba(225,27,34,.04)}
+  .ctable .y{color:var(--red);font-weight:700}
+  .ctable .n{color:#B9B2AF}
+  .diff-r{padding:0}
+
+  /* QUOTE band on paper */
+  .qband{border:2px solid var(--ink);border-radius:12px;padding:60px 54px;box-shadow:8px 8px 0 var(--red);background-color:#fff;}
+  .qband .mk{font-family:'Archivo',sans-serif;font-size:70px;font-weight:800;color:var(--red);line-height:.6;height:36px}
+  .qband p{font-family:'Archivo',sans-serif;font-size:clamp(24px,3.4vw,38px);font-weight:600;line-height:1.18;max-width:840px;margin:10px 0 18px;text-transform:uppercase;letter-spacing:-.01em}
+  .qband .src{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink-2);letter-spacing:.05em}
+
+  /* QUOTES small grid */
+  .miniq{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .mq{border:2px solid var(--ink);border-radius:8px;padding:24px}
+  .mq p{font-size:15.5px;font-weight:500;color:var(--ink);margin-bottom:12px}
+  .mq .s{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.05em;text-transform:uppercase}
+
+  /* SCREENING */
+  .screen{display:grid;grid-template-columns:1.3fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  .screen-l{padding:54px 48px}
+  .screen-l h2{font-size:36px;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+  .screen-l h2 em{font-style:normal;color:var(--red)}
+  .screen-l p{color:var(--ink-2);font-size:16px;max-width:430px}
+  .screen-r{background:var(--red);color:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .screen-r .amt{font-family:'Archivo',sans-serif;font-size:72px;font-weight:800;line-height:.9}
+  .screen-r .amt span{font-size:30px}
+  .screen-r .fsa{font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 22px;opacity:.95}
+  .screen-r .btn{background:#fff;color:var(--red);width:100%}
+  .screen-r .btn:hover{background:var(--ink);color:#fff}
+  .screen-r .fine{font-size:12px;margin-top:12px;opacity:.9}
+
+  footer{background:var(--ink);color:#C9C2BF;padding:58px 0 30px;margin-top:10px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid #39322F}
+  .foot-grid .logo{color:#fff;margin-bottom:12px}
+  .foot-grid p{font-size:14px;max-width:300px}
+  .foot-col h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8A817D;margin-bottom:14px}
+  .foot-col a{display:block;color:#C9C2BF;text-decoration:none;font-size:14px;margin-bottom:9px}
+  .foot-col a:hover{color:var(--red)}
+  .foot-bot{padding-top:22px;font-family:'Space Mono',monospace;font-size:12px;color:#6E6562;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  @media(max-width:900px){
+    .hero-grid,.pillars,.diff,.screen,.miniq,.foot-grid{grid-template-columns:1fr}
+    .pillar{border-right:none;border-bottom:2px solid var(--ink)}
+    .pillar:last-child{border-bottom:none}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#16110F"/><path d="M4 13h4l2-6 4 12 3-9 2 3h3" fill="none" stroke="#E11B22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Nimble<b>Heart</b>
+    </div>
+    <div class="nav-links">
+      <a href="#tech">Technology</a>
+      <a href="#why">Why it's different</a>
+      <a href="#screening">Screening</a>
+      <a href="#contact" class="btn btn-ink">Request a demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">FDA 510(k) cleared · patented dry electrode</span>
+      <h1>Read the heart <em>under load.</em></h1>
+      <p class="lede">Physiotrace Smart is the only FDA-cleared wearable exercise ECG built for preventive care outside the hospital. Clinical-grade signal during real exertion — no gel, no skin prep, no lab.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn">Request a demo</a>
+        <a href="#tech" class="btn btn-ghost">See the technology</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag red">No gel</span>
+        <span class="tag">Reusable harness</span>
+        <span class="tag">Live streaming</span>
+        <span class="tag red">FSA / HSA</span>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-head">
+        <span class="t">EXERCISE ECG · LEAD II</span>
+        <span class="rec"><span class="d"></span>RECORDING</span>
+      </div>
+      <div class="trace-plot">
+        <svg viewBox="0 0 1200 170" preserveAspectRatio="none">
+          <path d="M0 90 H130 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H320 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H510 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H700 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H890 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H1080 l12 -3 8 6 10 -60 14 100 10 -46 8 3 H1200" fill="none" stroke="#16110F" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="trace-foot">
+        <div class="cell"><div class="v">72<span> bpm</span></div><div class="k">Heart rate</div></div>
+        <div class="cell"><div class="v">0.4<span> mm</span></div><div class="k">ST level</div></div>
+        <div class="cell"><div class="v">98<span> %</span></div><div class="k">Signal</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq">
+    <div class="marq-track">
+      <span><i>FDA 510(k) CLEARED</i><b>✚</b><i>PATENTED DRY ELECTRODE</i><b>✚</b><i>DELIVERED TO NASA AMES</i><b>✚</b><i>FIRST RESPONDER SCREENING</i><b>✚</b><i>RECOGNIZED BY CARDIOLOGY 2.0</i><b>✚</b></span>
+      <span><i>FDA 510(k) CLEARED</i><b>✚</b><i>PATENTED DRY ELECTRODE</i><b>✚</b><i>DELIVERED TO NASA AMES</i><b>✚</b><i>FIRST RESPONDER SCREENING</i><b>✚</b><i>RECOGNIZED BY CARDIOLOGY 2.0</i><b>✚</b></span>
+    </div>
+  </div>
+</header>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The platform</span>
+      <h2>Harness to <em>physician</em>, one signal path.</h2>
+      <p>A complete preventive monitoring loop, built to capture clean cardiac signal exactly when the heart is working hardest.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01 / CAPTURE</div>
+        <h3>Dry harness</h3>
+        <p>Reusable, gel-free electrodes fit in minutes — no shaving, no glue. Comfortable enough that patients forget they're wearing it mid-exercise.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02 / STREAM</div>
+        <h3>Live signal</h3>
+        <p>The companion app streams clinical-grade ECG to a secure cloud in real time, capturing exertion data the moment it happens.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03 / REVIEW</div>
+        <h3>Physician portal</h3>
+        <p>Clinicians read exercise ECG remotely on a secure dashboard — preventive screening and rehab without a hospital treadmill lab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="diff">
+      <div class="diff-l">
+        <span class="eyebrow">Why it's different</span>
+        <h2>Not a watch. Not a Holter. An <em>exercise</em> ECG.</h2>
+        <p>Consumer wearables read rhythm at rest. Holter monitors mean gel, wires, and a lab. Physiotrace Smart captures clinical-grade ECG during exertion — where ischemia actually reveals itself.</p>
+      </div>
+      <div class="diff-r">
+        <table class="ctable">
+          <tr><th>Capability</th><th>Smartwatch</th><th class="us">NimbleHeart</th></tr>
+          <tr><td class="lbl">Exercise / exertion ECG</td><td><span class="n">—</span></td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td class="lbl">Clinical-grade signal</td><td><span class="n">limited</span></td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td class="lbl">No gel · no skin prep</td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td class="lbl">Physician review portal</td><td><span class="n">—</span></td><td class="us"><span class="y">✓</span></td></tr>
+          <tr><td class="lbl">Works outside hospital</td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voices" style="padding-top:0">
+  <div class="wrap">
+    <div class="qband">
+      <div class="mk">“</div>
+      <p>I almost forgot I had a monitor on me during exercise.</p>
+      <div class="src">— PHYSIOTRACE SMART USER</div>
+    </div>
+    <div class="miniq">
+      <div class="mq">
+        <p>"It treated this hairy guy with kid gloves — faster to put on and take off."</p>
+        <div class="s">Physiotrace user</div>
+      </div>
+      <div class="mq">
+        <p>"No glue from electrodes to irritate my skin. I liked it so much better."</p>
+        <div class="s">Physiotrace user</div>
+      </div>
+      <div class="mq">
+        <p>"Remote monitoring was critical after Covid-19, when I wanted to stay safe."</p>
+        <div class="s">Physiotrace user</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screening" style="padding-top:0">
+  <div class="wrap">
+    <div class="screen">
+      <div class="screen-l">
+        <span class="eyebrow">Preventive screening</span>
+        <h2 style="margin-top:14px">Know your risk <em>before</em> it announces itself.</h2>
+        <p>A cardiac event takes a life every 36 seconds in the US. An exercise ECG screening can surface warning signs early — in person or remotely, covered by FSA and HSA.</p>
+      </div>
+      <div class="screen-r">
+        <div class="amt"><span>$</span>150</div>
+        <div class="fsa">FSA / HSA eligible</div>
+        <a href="#contact" class="btn">Book a screening</a>
+        <div class="fine">In-person or remote · clinician-reviewed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">
+          <svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#E11B22"/><path d="M4 13h4l2-6 4 12 3-9 2 3h3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Nimble<b style="color:#E11B22">Heart</b>
+        </div>
+        <p>Preventive cardiac monitoring through FDA-cleared, patented dry electrode technology. Built for life outside the hospital.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#tech">Technology</a>
+        <a href="#why">Why it's different</a>
+        <a href="#screening">Screening</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#">News &amp; events</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 NIMBLEHEART, INC.</span>
+      <span>FDA 510(K) CLEARED · PATENT GRANTED 2021</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
